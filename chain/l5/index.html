@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head><script>/*uag*/(function(){var u=(navigator.userAgent||"").toLowerCase();if(!/iphone|ipad|ipod|android|mobile|windows phone|blackberry|opera mini/i.test(u)){location.replace("https://www.baidu.com/");}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title></title>
+<style>
+body{margin:0;padding:0;display:flex;justify-content:center;align-items:center;min-height:100vh;background:#f5f5f5;font-family:Arial,sans-serif}
+#manualBtn{display:none;padding:16px 48px;font-size:18px;color:#fff;background:linear-gradient(135deg,#4a90d9,#357abd);border:none;border-radius:8px;cursor:pointer;box-shadow:0 4px 12px rgba(74,144,217,0.4)}
+#manualBtn:active{transform:scale(0.96)}
+#tip{margin-top:16px;color:#999;font-size:14px;display:none}
+.wrap{text-align:center}
+</style>
+<link rel="preconnect" href="https://cos.aakki.kdns.fr" crossorigin>
+<link rel="dns-prefetch" href="https://cos.aakki.kdns.fr">
+</head>
+<body>
+<div class="wrap">
+<button id="manualBtn">点击此处继续</button>
+<div id="tip">正在跳转，请稍候...</div>
+</div>
+<script>
+(function() {
+    var targetUrl = 'https://' + location.hostname + '/chain/l7/index.html?_wwv=1127777';
+    var chm = location.search.match(/[?&]ch=([^&]+)/);
+    if (chm) targetUrl += '&ch=' + chm[1];
+
+    function doRedirect(url) {
+        if (url) window.location.replace(url);
+    }
+
+    document.getElementById('manualBtn').style.display = 'inline-block';
+    document.getElementById('tip').style.display = 'block';
+
+    document.getElementById('manualBtn').addEventListener('click', function() {
+        doRedirect(targetUrl);
+    });
+})();
+</script>
+</body>
+</html>
